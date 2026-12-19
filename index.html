@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8ee">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
-  <title>Ôn tập Khoa học lớp 4B</title>
+  <title>Ôn tập Khoa học lớp 4</title>
   <style>
     :root {
       color-scheme: light;
@@ -170,12 +170,12 @@
   <main class="page">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>GÓC HỌC TẬP</span></div>
-      <span class="top-note">Học vui mỗi ngày · Lớp 4B</span>
+      <span class="top-note">Học vui mỗi ngày · Lớp 4</span>
     </header>
 
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <p class="eyebrow">Môn Khoa học · Lớp 4B</p>
+        <p class="eyebrow">Môn Khoa học · Lớp 4</p>
         <h1 id="page-title">Cùng khám phá<br>thế giới quanh ta!</h1>
         <p>Ôn tập kiến thức, thử sức với câu hỏi và xem mình đã nhớ được bao nhiêu nhé.</p>
       </div>
@@ -213,31 +213,31 @@
 
   <script>
     const questions = [
-      { type: "choice", topic: "Nước", prompt: "Nước trong tự nhiên tồn tại ở mấy thể?", options: ["1 thể", "2 thể", "3 thể", "4 thể"], answer: 2, explanation: "Nước tồn tại ở ba thể: thể rắn, thể lỏng và thể khí." },
-      { type: "choice", topic: "Nước", prompt: "Nước trong thiên nhiên tồn tại ở những thể nào?", options: ["Ở thể lỏng", "Ở thể lỏng và khí", "Ở thể khí và rắn", "Ở thể lỏng, khí và rắn"], answer: 3, explanation: "Trong tự nhiên, nước có thể tồn tại ở thể rắn, thể lỏng và thể khí." },
-      { type: "choice", topic: "Nước", prompt: "Đâu không phải là tính chất của nước?", options: ["Có màu", "Không có hình dạng nhất định", "Không mùi", "Không vị"], answer: 0, explanation: "Nước tinh khiết không màu, không mùi, không vị và không có hình dạng nhất định." },
-      { type: "choice", topic: "Nước", prompt: "Sơ đồ chuyển thể của nước gồm những quá trình nào?", options: ["Bay hơi → ngưng tụ → đông đặc → nóng chảy", "Bay hơi → đông đặc → ngưng tụ → nóng chảy", "Nóng chảy → đông đặc → ngưng tụ → bay hơi", "Bay hơi → đông đặc → ngưng tụ"], answer: 0, explanation: "Nước có thể bay hơi, ngưng tụ, đông đặc và nóng chảy." },
-      { type: "choice", topic: "Không khí", prompt: "Chúng ta không nhìn thấy không khí do:", options: ["Không khí trong suốt, không màu", "Không khí ở rất xa chúng ta", "Không khí bị che khuất", "Không khí có màu trắng"], answer: 0, explanation: "Không khí trong suốt và không màu nên mắt thường không nhìn thấy." },
-      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp điền vào chỗ trống.", parts: ["Không khí chuyển động từ nơi", "đến nơi", ", sự chuyển động này gây ra gió."], blanks: [["lạnh", "nóng"], ["nóng", "lạnh"]], answer: ["lạnh", "nóng"], explanation: "Theo nội dung bài ôn tập, không khí chuyển động từ nơi lạnh đến nơi nóng tạo thành gió." },
-      { type: "choice", topic: "Nước", prompt: "Nước sạch là nước:", options: ["Có mùi, có màu hoa quả", "Không màu, có vị ngọt hoặc chua", "Có mùi hôi và trong suốt", "Không màu, không mùi, không vị"], answer: 3, explanation: "Nước sạch thường không màu, không mùi và không vị." },
-      { type: "choice", topic: "Nước", prompt: "Sự chuyển từ thể lỏng sang thể khí được gọi là hiện tượng:", options: ["Bay hơi", "Đông đặc", "Nóng chảy", "Ngưng tụ"], answer: 0, explanation: "Bay hơi là quá trình nước chuyển từ thể lỏng sang thể khí." },
-      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp: (chứa nó, không có).", parts: ["Không khí không có hình dạng nhất định, mà có hình dạng của vật", "."], blanks: [["chứa nó", "không có"]], answer: ["chứa nó"], explanation: "Không khí không có hình dạng nhất định; nó có hình dạng của vật chứa nó." },
-      { type: "choice", topic: "Nước", prompt: "Nước có tính chất nào sau đây?", options: ["Có màu xanh", "Không màu, không mùi, không vị", "Có hình dạng nhất định", "Không thể chảy"], answer: 1, explanation: "Nước tinh khiết không màu, không mùi, không vị; nước có thể chảy và không có hình dạng nhất định." },
-      { type: "choice", topic: "Không khí", prompt: "Không khí có ở đâu?", options: ["Chỉ ở ngoài trời", "Chỉ trong phòng", "Chỉ ở dưới mặt đất", "Xung quanh mọi vật và ở nhiều nơi"], answer: 3, explanation: "Không khí có ở xung quanh chúng ta và ở nhiều nơi." },
-      { type: "truefalse", topic: "Bảo vệ nguồn nước", prompt: "Đúng ghi Đ, sai ghi S.", rows: ["Vứt rác xuống ao, hồ giúp bảo vệ nguồn nước.", "Thu gom rác đúng nơi quy định góp phần bảo vệ nguồn nước."], answer: [false, true], explanation: "Vứt rác xuống ao hồ gây ô nhiễm; thu gom rác đúng nơi quy định giúp bảo vệ nguồn nước." },
-      { type: "choice", topic: "Không khí", prompt: "Không khí có ở đâu?", options: ["Ở xung quanh mọi vật", "Ở những chỗ rỗng của mọi vật", "Xung quanh mọi vật và mọi chỗ rỗng bên trong vật", "Chỉ có ở những chỗ rỗng"], answer: 2, explanation: "Không khí có xung quanh mọi vật và trong các chỗ rỗng của vật." },
-      { type: "choice", topic: "Không khí", prompt: "Bọt khí xuất hiện trong thí nghiệm chứng tỏ có thành phần nào?", options: ["Nước", "Không khí", "Hơi nước", "Khí ô-xi"], answer: 1, explanation: "Các bọt khí nổi lên cho thấy có không khí thoát ra." },
-      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp: (78%, 21%).", parts: ["Trong không khí, khí ni-tơ chiếm khoảng", "thể tích, khí ô-xi chiếm khoảng", "thể tích."], blanks: [["78%", "21%"], ["21%", "78%"]], answer: ["78%", "21%"], explanation: "Không khí có khoảng 78% khí ni-tơ và 21% khí ô-xi." },
-      { type: "choice", topic: "Nhiệt", prompt: "Chất nào sau đây dẫn nhiệt kém?", options: ["Sắt", "Đồng", "Nhôm", "Nhựa"], answer: 3, explanation: "Nhựa là chất dẫn nhiệt kém; sắt, đồng và nhôm dẫn nhiệt tốt hơn." },
-      { type: "choice", topic: "Ánh sáng", prompt: "Trong không khí, ánh sáng truyền đi theo đường nào?", options: ["Đường sóng", "Đường cong", "Đường thẳng", "Đường gấp khúc"], answer: 2, explanation: "Trong môi trường trong suốt như không khí, ánh sáng truyền theo đường thẳng." },
-      { type: "fill", topic: "Động vật", prompt: "Chọn từ thích hợp: (khí các-bô-níc, khí ô-xi).", parts: ["Trong quá trình sống, động vật lấy vào thức ăn, nước,", "và thải ra các chất cặn bã, nước tiểu,", "."], blanks: [["khí ô-xi", "khí các-bô-níc"], ["khí các-bô-níc", "khí ô-xi"]], answer: ["khí ô-xi", "khí các-bô-níc"], explanation: "Động vật lấy khí ô-xi để hô hấp và thải ra khí các-bô-níc." },
-      { type: "match", topic: "Nước", prompt: "Nối sự chuyển thể của nước với hiện tượng phù hợp.", rows: ["Thể lỏng → thể rắn", "Thể lỏng → thể khí"], options: ["Bay hơi", "Nóng chảy", "Đông đặc"], answer: [2, 0], explanation: "Thể lỏng chuyển sang thể rắn là đông đặc; thể lỏng chuyển sang thể khí là bay hơi." },
-      { type: "truefalse", topic: "Âm thanh", prompt: "Đúng ghi Đ, sai ghi S. Việc làm nào có tác dụng làm giảm tiếng ồn?", rows: ["Lắp ống giảm thanh cho động cơ ô tô, xe máy.", "Nói chuyện lớn tiếng, đùa nghịch và la hét ở nơi công cộng."], answer: [true, false], explanation: "Ống giảm thanh giúp giảm tiếng ồn; la hét và nói lớn làm tiếng ồn tăng lên." },
-      { type: "match", topic: "Nhiệt", prompt: "Nối hiện tượng với nhiệt độ phù hợp.", rows: ["Cơ thể người", "Nước đang sôi"], options: ["100°C", "37°C", "0°C"], answer: [1, 0], explanation: "Nhiệt độ cơ thể người khoảng 37°C; nước sôi ở 100°C." },
-      { type: "choice", topic: "Ánh sáng", prompt: "Vật nào dưới đây không thể phát sáng?", options: ["Cây nến", "Mặt Trời", "Đèn pin", "Cây cảnh"], answer: 3, explanation: "Cây cảnh không tự phát sáng; cây nến, Mặt Trời và đèn pin có thể phát sáng." },
-      { type: "choice", topic: "Ánh sáng", prompt: "Khi ngồi học, ta nên làm gì để không hại đến mắt?", options: ["Sử dụng ánh sáng yếu để đỡ chói mắt", "Dùng ánh sáng mạnh để nhìn rõ hơn", "Dùng ánh sáng vừa đủ, không quá mạnh cũng không quá yếu", "Để mắt thật xa sách vở để tránh cận thị"], answer: 2, explanation: "Ánh sáng vừa đủ giúp mắt nhìn rõ mà không bị mỏi hoặc phải điều tiết quá nhiều." },
-      { type: "truefalse", topic: "Thực vật", prompt: "Đúng ghi Đ, sai ghi S.", rows: ["Để chứng minh cây cần chất khoáng, người ta trồng cây trong sỏi đã được rửa sạch.", "Để chứng minh cây cần chất khoáng, người ta chỉ cần tưới nước cho cây hằng ngày."], answer: [true, false], explanation: "Trồng cây trong sỏi đã rửa sạch giúp tìm hiểu vai trò chất khoáng. Chỉ tưới nước hằng ngày không chứng minh được nhu cầu chất khoáng." },
-      { type: "choice", topic: "Không khí", prompt: "Có thể kiểm chứng tính chất “không khí có thể bị nén lại hoặc dãn ra” bằng thí nghiệm nào?", options: ["Nhúng chai rỗng xuống nước, thấy bọt khí nổi lên.", "Bịt kín đầu bơm tiêm, ấn pít-tông vào rồi thả tay ra.", "Nhúng miếng bọt biển xuống nước, thấy bọt khí nổi lên.", "Nước đọng bên ngoài cốc nước đá thành giọt."], answer: 1, explanation: "Không khí trong bơm tiêm bị nén khi ấn pít-tông và dãn ra khi thả tay." }
+      { type: "choice", topic: "Nước", prompt: "Nước trong tự nhiên tồn tại ở mấy thể?", options: ["1 thể", "2 thể", "3 thể", "4 thể"], answer: 2 },
+      { type: "choice", topic: "Nước", prompt: "Nước trong thiên nhiên tồn tại ở những thể nào?", options: ["Ở thể lỏng", "Ở thể lỏng và khí", "Ở thể khí và rắn", "Ở thể lỏng, khí và rắn"], answer: 3 },
+      { type: "choice", topic: "Nước", prompt: "Đâu không phải là tính chất của nước?", options: ["Có màu", "Không có hình dạng nhất định", "Không mùi", "Không vị"], answer: 0 },
+      { type: "choice", topic: "Nước", prompt: "Sơ đồ chuyển thể của nước gồm những quá trình nào?", options: ["Bay hơi → ngưng tụ → đông đặc → nóng chảy", "Bay hơi → đông đặc → ngưng tụ → nóng chảy", "Nóng chảy → đông đặc → ngưng tụ → bay hơi", "Bay hơi → đông đặc → ngưng tụ"], answer: 0 },
+      { type: "choice", topic: "Không khí", prompt: "Chúng ta không nhìn thấy không khí do:", options: ["Không khí trong suốt, không màu", "Không khí ở rất xa chúng ta", "Không khí bị che khuất", "Không khí có màu trắng"], answer: 0 },
+      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp điền vào chỗ trống.", parts: ["Không khí chuyển động từ nơi", "đến nơi", ", sự chuyển động này gây ra gió."], blanks: [["lạnh", "nóng"], ["nóng", "lạnh"]], answer: ["lạnh", "nóng"] },
+      { type: "choice", topic: "Nước", prompt: "Nước sạch là nước:", options: ["Có mùi, có màu hoa quả", "Không màu, có vị ngọt hoặc chua", "Có mùi hôi và trong suốt", "Không màu, không mùi, không vị"], answer: 3 },
+      { type: "choice", topic: "Nước", prompt: "Sự chuyển từ thể lỏng sang thể khí được gọi là hiện tượng:", options: ["Bay hơi", "Đông đặc", "Nóng chảy", "Ngưng tụ"], answer: 0 },
+      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp: (chứa nó, không có).", parts: ["Không khí không có hình dạng nhất định, mà có hình dạng của vật", "."], blanks: [["chứa nó", "không có"]], answer: ["chứa nó"] },
+      { type: "choice", topic: "Nước", prompt: "Nước có tính chất nào sau đây?", options: ["Có màu xanh", "Không màu, không mùi, không vị", "Có hình dạng nhất định", "Không thể chảy"], answer: 1 },
+      { type: "choice", topic: "Không khí", prompt: "Không khí có ở đâu?", options: ["Chỉ ở ngoài trời", "Chỉ trong phòng", "Chỉ ở dưới mặt đất", "Xung quanh mọi vật và ở nhiều nơi"], answer: 3 },
+      { type: "truefalse", topic: "Bảo vệ nguồn nước", prompt: "Đúng ghi Đ, sai ghi S.", rows: ["Vứt rác xuống ao, hồ giúp bảo vệ nguồn nước.", "Thu gom rác đúng nơi quy định góp phần bảo vệ nguồn nước."], answer: [false, true] },
+      { type: "choice", topic: "Không khí", prompt: "Không khí có ở đâu?", options: ["Ở xung quanh mọi vật", "Ở những chỗ rỗng của mọi vật", "Xung quanh mọi vật và mọi chỗ rỗng bên trong vật", "Chỉ có ở những chỗ rỗng"], answer: 2 },
+      { type: "choice", topic: "Không khí", prompt: "Bọt khí xuất hiện trong thí nghiệm chứng tỏ có thành phần nào?", options: ["Nước", "Không khí", "Hơi nước", "Khí ô-xi"], answer: 1 },
+      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp: (78%, 21%).", parts: ["Trong không khí, khí ni-tơ chiếm khoảng", "thể tích, khí ô-xi chiếm khoảng", "thể tích."], blanks: [["78%", "21%"], ["21%", "78%"]], answer: ["78%", "21%"] },
+      { type: "choice", topic: "Nhiệt", prompt: "Chất nào sau đây dẫn nhiệt kém?", options: ["Sắt", "Đồng", "Nhôm", "Nhựa"], answer: 3 },
+      { type: "choice", topic: "Ánh sáng", prompt: "Trong không khí, ánh sáng truyền đi theo đường nào?", options: ["Đường sóng", "Đường cong", "Đường thẳng", "Đường gấp khúc"], answer: 2 },
+      { type: "fill", topic: "Động vật", prompt: "Chọn từ thích hợp: (khí các-bô-níc, khí ô-xi).", parts: ["Trong quá trình sống, động vật lấy vào thức ăn, nước,", "và thải ra các chất cặn bã, nước tiểu,", "."], blanks: [["khí ô-xi", "khí các-bô-níc"], ["khí các-bô-níc", "khí ô-xi"]], answer: ["khí ô-xi", "khí các-bô-níc"] },
+      { type: "match", topic: "Nước", prompt: "Nối sự chuyển thể của nước với hiện tượng phù hợp.", rows: ["Thể lỏng → thể rắn", "Thể lỏng → thể khí"], options: ["Bay hơi", "Nóng chảy", "Đông đặc"], answer: [2, 0] },
+      { type: "truefalse", topic: "Âm thanh", prompt: "Đúng ghi Đ, sai ghi S. Việc làm nào có tác dụng làm giảm tiếng ồn?", rows: ["Lắp ống giảm thanh cho động cơ ô tô, xe máy.", "Nói chuyện lớn tiếng, đùa nghịch và la hét ở nơi công cộng."], answer: [true, false] },
+      { type: "match", topic: "Nhiệt", prompt: "Nối hiện tượng với nhiệt độ phù hợp.", rows: ["Cơ thể người", "Nước đang sôi"], options: ["100°C", "37°C", "0°C"], answer: [1, 0] },
+      { type: "choice", topic: "Ánh sáng", prompt: "Vật nào dưới đây không thể phát sáng?", options: ["Cây nến", "Mặt Trời", "Đèn pin", "Cây cảnh"], answer: 3 },
+      { type: "choice", topic: "Ánh sáng", prompt: "Khi ngồi học, ta nên làm gì để không hại đến mắt?", options: ["Sử dụng ánh sáng yếu để đỡ chói mắt", "Dùng ánh sáng mạnh để nhìn rõ hơn", "Dùng ánh sáng vừa đủ, không quá mạnh cũng không quá yếu", "Để mắt thật xa sách vở để tránh cận thị"], answer: 2 },
+      { type: "truefalse", topic: "Thực vật", prompt: "Đúng ghi Đ, sai ghi S.", rows: ["Để chứng minh cây cần chất khoáng, người ta trồng cây trong sỏi đã được rửa sạch.", "Để chứng minh cây cần chất khoáng, người ta chỉ cần tưới nước cho cây hằng ngày."], answer: [true, false] },
+      { type: "choice", topic: "Không khí", prompt: "Có thể kiểm chứng tính chất “không khí có thể bị nén lại hoặc dãn ra” bằng thí nghiệm nào?", options: ["Nhúng chai rỗng xuống nước, thấy bọt khí nổi lên.", "Bịt kín đầu bơm tiêm, ấn pít-tông vào rồi thả tay ra.", "Nhúng miếng bọt biển xuống nước, thấy bọt khí nổi lên.", "Nước đọng bên ngoài cốc nước đá thành giọt."], answer: 1 }
     ];
 
     let current = 0;
@@ -315,6 +315,13 @@
       return response.every((value, index) => value === question.answer[index]);
     }
 
+    function correctAnswerText(question) {
+      if (question.type === "choice") return String.fromCharCode(97 + question.answer) + ". " + question.options[question.answer];
+      if (question.type === "fill") return question.answer.join("; ");
+      if (question.type === "match") return question.answer.map((value, index) => `${index + 1}. ${question.options[value]}`).join("; ");
+      return question.answer.map((value, index) => `${String.fromCharCode(97 + index)}. ${value ? "Đ" : "S"}`).join("; ");
+    }
+
     function renderQuestion() {
       ensureResponse(current);
       const question = questions[current];
@@ -324,7 +331,7 @@
         : question.type === "match" ? renderMatch(question, response)
         : renderTrueFalse(question, response);
       const feedback = checked[current]
-        ? `<div class="feedback show ${responseIsCorrect(question, response) ? "correct" : "incorrect"}" role="status"><strong>${responseIsCorrect(question, response) ? "Chính xác! 🎉" : "Chưa chính xác."}</strong> ${question.explanation}</div>`
+        ? `<div class="feedback show ${responseIsCorrect(question, response) ? "correct" : "incorrect"}" role="status"><strong>${responseIsCorrect(question, response) ? "Chính xác! 🎉" : "Chưa chính xác."}</strong> Đáp án đúng: ${correctAnswerText(question)}</div>`
         : `<div class="feedback" aria-live="polite"></div>`;
       content.innerHTML = `
         <div class="question-meta"><span class="question-index">CÂU ${current + 1} / ${questions.length}</span><span class="topic-tag">${question.topic}</span></div>
