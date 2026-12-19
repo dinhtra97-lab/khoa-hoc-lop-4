@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+  <title>Ôn tập Khoa học lớp 4B</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203a32;
+      --muted: #6e8078;
+      --green: #2f765c;
+      --green-dark: #235a46;
+      --lime: #d8ed9c;
+      --cream: #f5f8ee;
+      --paper: #fffefa;
+      --line: #e6ebdf;
+      --coral: #e88367;
+      --shadow: 0 16px 48px rgba(34, 69, 52, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 86% 5%, rgba(216, 237, 156, .35), transparent 25rem),
+        var(--cream);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 52px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark {
+      display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px;
+      background: var(--green); color: white; font-size: 21px; box-shadow: 0 7px 16px rgba(47, 118, 92, .2);
+    }
+    .top-note { color: var(--muted); font-size: 13px; }
+
+    .hero {
+      position: relative; overflow: hidden; display: flex; min-height: 232px; align-items: center;
+      justify-content: space-between; gap: 24px; padding: 36px 44px; border-radius: 26px;
+      background: var(--green); color: white; box-shadow: var(--shadow);
+    }
+    .hero::after {
+      position: absolute; right: 110px; bottom: -156px; width: 300px; height: 300px; border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%; content: "";
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 610px; }
+    .eyebrow { margin: 0 0 10px; color: #d8ed9c; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 46px); line-height: 1.13; letter-spacing: -.035em; }
+    .hero-copy > p:last-child { margin: 14px 0 0; color: #e0eee6; font-size: 15px; }
+    .hero-art { position: relative; z-index: 1; display: grid; width: 142px; height: 142px; flex: 0 0 142px; place-items: center; border: 1px solid rgba(255,255,255,.23); border-radius: 42px; background: rgba(255,255,255,.1); transform: rotate(4deg); }
+    .hero-art span { font-size: 70px; transform: rotate(-4deg); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 28px; }
+    .stat { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,254,250,.8); }
+    .stat-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 13px; background: #edf4d8; font-size: 19px; }
+    .stat strong { display: block; font-size: 19px; line-height: 1.15; }
+    .stat small { color: var(--muted); font-size: 12px; }
+
+    .layout { display: grid; grid-template-columns: 252px minmax(0, 1fr); align-items: start; gap: 20px; }
+    .sidebar, .quiz-card { border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+    .sidebar { position: sticky; top: 16px; padding: 20px; }
+    .sidebar-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sidebar-heading h2 { margin: 0; font-size: 15px; }
+    .sidebar-heading span { color: var(--muted); font-size: 12px; }
+    .progress-track { height: 7px; overflow: hidden; margin-bottom: 18px; border-radius: 8px; background: #edf0e9; }
+    .progress-value { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s ease; }
+    .question-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .nav-number { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 11px; background: white; color: #60736a; font-weight: 700; font-size: 13px; transition: .15s ease; }
+    .nav-number:hover { border-color: var(--green); color: var(--green); }
+    .nav-number.current { border-color: var(--green); background: var(--green); color: white; box-shadow: 0 4px 10px rgba(47,118,92,.2); }
+    .nav-number.answered:not(.current) { border-color: #d8e9be; background: #f2f7e8; color: var(--green-dark); }
+    .sidebar-tip { display: flex; gap: 9px; margin: 19px 0 0; padding: 12px; border-radius: 12px; background: #f4f7ed; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .quiz-card { min-height: 468px; padding: clamp(22px, 4vw, 38px); }
+    .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 23px; }
+    .question-index { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .topic-tag { padding: 6px 11px; border-radius: 30px; background: #f0f5e5; color: var(--green-dark); font-size: 11px; font-weight: 800; }
+    .question-title { margin: 0 0 24px; font-size: clamp(19px, 2.5vw, 25px); line-height: 1.42; letter-spacing: -.015em; }
+    .choices { display: grid; gap: 10px; }
+    .choice {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 13px 15px;
+      border: 1px solid var(--line); border-radius: 13px; background: white; color: var(--ink);
+      text-align: left; transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .choice:hover { border-color: #a9c5ad; transform: translateY(-1px); }
+    .choice.selected { border-color: var(--green); background: #f3f8ed; box-shadow: inset 0 0 0 1px var(--green); }
+    .choice-letter { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border-radius: 8px; background: #f1f3ed; color: #66776c; font-size: 12px; font-weight: 800; }
+    .choice.selected .choice-letter { background: var(--green); color: white; }
+    .fill-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 17px; border-radius: 14px; background: #f7f8f2; font-size: 16px; }
+    .fill-sentence select, .match-row select {
+      min-width: 130px; padding: 9px 30px 9px 11px; border: 1px solid #dce5d8; border-radius: 10px;
+      background: white; color: var(--ink);
+    }
+    .match-list, .true-false-list { display: grid; gap: 10px; }
+    .match-row, .tf-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .match-row > span, .tf-row > span:first-child { font-size: 14px; font-weight: 700; }
+    .tf-controls { display: flex; flex: 0 0 auto; gap: 7px; }
+    .tf-button { min-width: 45px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-weight: 800; }
+    .tf-button.selected { border-color: var(--green); background: #edf5e6; color: var(--green-dark); }
+    .feedback { display: none; margin-top: 20px; padding: 13px 15px; border-radius: 12px; font-size: 14px; }
+    .feedback.show { display: block; }
+    .feedback.correct { background: #edf7e9; color: #286641; }
+    .feedback.incorrect { background: #fff0e9; color: #934e34; }
+    .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .footer-left, .footer-right { display: flex; gap: 9px; }
+    .btn { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--ink); font-size: 13px; font-weight: 800; transition: .15s ease; }
+    .btn:hover:not(:disabled) { border-color: #a9c5ad; transform: translateY(-1px); }
+    .btn:disabled { cursor: not-allowed; opacity: .45; }
+    .btn-primary { border-color: var(--green); background: var(--green); color: white; }
+    .btn-primary:hover:not(:disabled) { border-color: var(--green-dark); background: var(--green-dark); }
+    .btn-check { border-color: #dce9c2; background: #f5f8e9; color: var(--green-dark); }
+
+    .result-card { display: none; margin-bottom: 20px; padding: 22px 24px; border: 1px solid #dbe8c7; border-radius: 18px; background: #f4f8e9; }
+    .result-card.show { display: flex; align-items: center; gap: 16px; }
+    .result-score { display: grid; width: 60px; height: 60px; flex: 0 0 60px; place-items: center; border-radius: 19px; background: var(--green); color: white; font-size: 18px; font-weight: 900; }
+    .result-card h2 { margin: 0 0 3px; font-size: 18px; }
+    .result-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .result-card .btn { margin-left: auto; }
+    .footer-note { margin: 24px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 600px); padding-top: 16px; }
+      .topbar { margin-bottom: 17px; }
+      .top-note { font-size: 11px; text-align: right; }
+      .hero { min-height: 200px; padding: 27px 24px; border-radius: 21px; }
+      .hero-art { width: 88px; height: 88px; flex-basis: 88px; border-radius: 27px; }
+      .hero-art span { font-size: 46px; }
+      .stats { gap: 8px; margin: 13px 0 18px; }
+      .stat { flex-direction: column; align-items: flex-start; gap: 7px; padding: 12px; }
+      .stat-icon { width: 32px; height: 32px; flex-basis: 32px; font-size: 16px; }
+      .stat strong { font-size: 16px; }
+      .stat small { font-size: 10px; }
+      .layout { grid-template-columns: 1fr; gap: 13px; }
+      .sidebar { position: static; padding: 14px; }
+      .sidebar-heading { margin-bottom: 8px; }
+      .progress-track { margin-bottom: 11px; }
+      .question-nav { grid-template-columns: repeat(10, 1fr); gap: 5px; }
+      .nav-number { border-radius: 8px; font-size: 11px; }
+      .sidebar-tip { display: none; }
+      .quiz-card { min-height: 0; padding: 21px 17px; }
+      .quiz-footer { align-items: stretch; flex-wrap: wrap; margin-top: 22px; }
+      .footer-left { order: 2; }
+      .footer-right { margin-left: auto; }
+      .btn { min-height: 40px; padding: 9px 12px; font-size: 12px; }
+    }
+    @media (max-width: 410px) {
+      .hero-art { display: none; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .match-row, .tf-row { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .match-row select { width: 100%; }
+      .result-card { align-items: flex-start; flex-wrap: wrap; }
+      .result-card .btn { margin-left: 76px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>GÓC HỌC TẬP</span></div>
+      <span class="top-note">Học vui mỗi ngày · Lớp 4B</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Môn Khoa học · Lớp 4B</p>
+        <h1 id="page-title">Cùng khám phá<br>thế giới quanh ta!</h1>
+        <p>Ôn tập kiến thức, thử sức với câu hỏi và xem mình đã nhớ được bao nhiêu nhé.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🌱</span></div>
+    </section>
+
+    <section class="stats" aria-label="Thông tin bài ôn tập">
+      <div class="stat"><span class="stat-icon" aria-hidden="true">📝</span><div><strong>25 câu</strong><small>Ôn tập tổng hợp</small></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">⏱️</span><div><strong>Tự do</strong><small>Không giới hạn giờ</small></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">⭐</span><div><strong>Thử sức</strong><small>Kiểm tra đáp án ngay</small></div></div>
+    </section>
+
+    <section id="result" class="result-card" role="status" aria-live="polite">
+      <div class="result-score" id="score">0/25</div>
+      <div><h2 id="result-title">Hoàn thành bài ôn tập!</h2><p id="result-message"></p></div>
+      <button class="btn" id="retry-button" type="button">↻ Làm lại</button>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Điều hướng câu hỏi">
+        <div class="sidebar-heading"><h2>Câu hỏi</h2><span id="answered-count">0/25 đã làm</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
+          <div class="progress-value" id="progress-value"></div>
+        </div>
+        <nav class="question-nav" id="question-nav" aria-label="Chọn câu hỏi"></nav>
+        <p class="sidebar-tip"><span aria-hidden="true">💡</span><span>Chọn một đáp án hoặc điền đủ câu trả lời, rồi nhấn “Kiểm tra câu này”.</span></p>
+      </aside>
+
+      <section class="quiz-card" aria-label="Nội dung câu hỏi">
+        <div id="question-content"></div>
+      </section>
+    </div>
+    <p class="footer-note">Đọc kỹ từng câu hỏi và làm theo khả năng của mình nhé. Chúc em học tốt! 🌼</p>
+  </main>
+
+  <script>
+    const questions = [
+      { type: "choice", topic: "Nước", prompt: "Nước trong tự nhiên tồn tại ở mấy thể?", options: ["1 thể", "2 thể", "3 thể", "4 thể"], answer: 2, explanation: "Nước tồn tại ở ba thể: thể rắn, thể lỏng và thể khí." },
+      { type: "choice", topic: "Nước", prompt: "Nước trong thiên nhiên tồn tại ở những thể nào?", options: ["Ở thể lỏng", "Ở thể lỏng và khí", "Ở thể khí và rắn", "Ở thể lỏng, khí và rắn"], answer: 3, explanation: "Trong tự nhiên, nước có thể tồn tại ở thể rắn, thể lỏng và thể khí." },
+      { type: "choice", topic: "Nước", prompt: "Đâu không phải là tính chất của nước?", options: ["Có màu", "Không có hình dạng nhất định", "Không mùi", "Không vị"], answer: 0, explanation: "Nước tinh khiết không màu, không mùi, không vị và không có hình dạng nhất định." },
+      { type: "choice", topic: "Nước", prompt: "Sơ đồ chuyển thể của nước gồm những quá trình nào?", options: ["Bay hơi → ngưng tụ → đông đặc → nóng chảy", "Bay hơi → đông đặc → ngưng tụ → nóng chảy", "Nóng chảy → đông đặc → ngưng tụ → bay hơi", "Bay hơi → đông đặc → ngưng tụ"], answer: 0, explanation: "Nước có thể bay hơi, ngưng tụ, đông đặc và nóng chảy." },
+      { type: "choice", topic: "Không khí", prompt: "Chúng ta không nhìn thấy không khí do:", options: ["Không khí trong suốt, không màu", "Không khí ở rất xa chúng ta", "Không khí bị che khuất", "Không khí có màu trắng"], answer: 0, explanation: "Không khí trong suốt và không màu nên mắt thường không nhìn thấy." },
+      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp điền vào chỗ trống.", parts: ["Không khí chuyển động từ nơi", "đến nơi", ", sự chuyển động này gây ra gió."], blanks: [["lạnh", "nóng"], ["nóng", "lạnh"]], answer: ["lạnh", "nóng"], explanation: "Theo nội dung bài ôn tập, không khí chuyển động từ nơi lạnh đến nơi nóng tạo thành gió." },
+      { type: "choice", topic: "Nước", prompt: "Nước sạch là nước:", options: ["Có mùi, có màu hoa quả", "Không màu, có vị ngọt hoặc chua", "Có mùi hôi và trong suốt", "Không màu, không mùi, không vị"], answer: 3, explanation: "Nước sạch thường không màu, không mùi và không vị." },
+      { type: "choice", topic: "Nước", prompt: "Sự chuyển từ thể lỏng sang thể khí được gọi là hiện tượng:", options: ["Bay hơi", "Đông đặc", "Nóng chảy", "Ngưng tụ"], answer: 0, explanation: "Bay hơi là quá trình nước chuyển từ thể lỏng sang thể khí." },
+      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp: (chứa nó, không có).", parts: ["Không khí không có hình dạng nhất định, mà có hình dạng của vật", "."], blanks: [["chứa nó", "không có"]], answer: ["chứa nó"], explanation: "Không khí không có hình dạng nhất định; nó có hình dạng của vật chứa nó." },
+      { type: "choice", topic: "Nước", prompt: "Nước có tính chất nào sau đây?", options: ["Có màu xanh", "Không màu, không mùi, không vị", "Có hình dạng nhất định", "Không thể chảy"], answer: 1, explanation: "Nước tinh khiết không màu, không mùi, không vị; nước có thể chảy và không có hình dạng nhất định." },
+      { type: "choice", topic: "Không khí", prompt: "Không khí có ở đâu?", options: ["Chỉ ở ngoài trời", "Chỉ trong phòng", "Chỉ ở dưới mặt đất", "Xung quanh mọi vật và ở nhiều nơi"], answer: 3, explanation: "Không khí có ở xung quanh chúng ta và ở nhiều nơi." },
+      { type: "truefalse", topic: "Bảo vệ nguồn nước", prompt: "Đúng ghi Đ, sai ghi S.", rows: ["Vứt rác xuống ao, hồ giúp bảo vệ nguồn nước.", "Thu gom rác đúng nơi quy định góp phần bảo vệ nguồn nước."], answer: [false, true], explanation: "Vứt rác xuống ao hồ gây ô nhiễm; thu gom rác đúng nơi quy định giúp bảo vệ nguồn nước." },
+      { type: "choice", topic: "Không khí", prompt: "Không khí có ở đâu?", options: ["Ở xung quanh mọi vật", "Ở những chỗ rỗng của mọi vật", "Xung quanh mọi vật và mọi chỗ rỗng bên trong vật", "Chỉ có ở những chỗ rỗng"], answer: 2, explanation: "Không khí có xung quanh mọi vật và trong các chỗ rỗng của vật." },
+      { type: "choice", topic: "Không khí", prompt: "Bọt khí xuất hiện trong thí nghiệm chứng tỏ có thành phần nào?", options: ["Nước", "Không khí", "Hơi nước", "Khí ô-xi"], answer: 1, explanation: "Các bọt khí nổi lên cho thấy có không khí thoát ra." },
+      { type: "fill", topic: "Không khí", prompt: "Chọn từ thích hợp: (78%, 21%).", parts: ["Trong không khí, khí ni-tơ chiếm khoảng", "thể tích, khí ô-xi chiếm khoảng", "thể tích."], blanks: [["78%", "21%"], ["21%", "78%"]], answer: ["78%", "21%"], explanation: "Không khí có khoảng 78% khí ni-tơ và 21% khí ô-xi." },
+      { type: "choice", topic: "Nhiệt", prompt: "Chất nào sau đây dẫn nhiệt kém?", options: ["Sắt", "Đồng", "Nhôm", "Nhựa"], answer: 3, explanation: "Nhựa là chất dẫn nhiệt kém; sắt, đồng và nhôm dẫn nhiệt tốt hơn." },
+      { type: "choice", topic: "Ánh sáng", prompt: "Trong không khí, ánh sáng truyền đi theo đường nào?", options: ["Đường sóng", "Đường cong", "Đường thẳng", "Đường gấp khúc"], answer: 2, explanation: "Trong môi trường trong suốt như không khí, ánh sáng truyền theo đường thẳng." },
+      { type: "fill", topic: "Động vật", prompt: "Chọn từ thích hợp: (khí các-bô-níc, khí ô-xi).", parts: ["Trong quá trình sống, động vật lấy vào thức ăn, nước,", "và thải ra các chất cặn bã, nước tiểu,", "."], blanks: [["khí ô-xi", "khí các-bô-níc"], ["khí các-bô-níc", "khí ô-xi"]], answer: ["khí ô-xi", "khí các-bô-níc"], explanation: "Động vật lấy khí ô-xi để hô hấp và thải ra khí các-bô-níc." },
+      { type: "match", topic: "Nước", prompt: "Nối sự chuyển thể của nước với hiện tượng phù hợp.", rows: ["Thể lỏng → thể rắn", "Thể lỏng → thể khí"], options: ["Bay hơi", "Nóng chảy", "Đông đặc"], answer: [2, 0], explanation: "Thể lỏng chuyển sang thể rắn là đông đặc; thể lỏng chuyển sang thể khí là bay hơi." },
+      { type: "truefalse", topic: "Âm thanh", prompt: "Đúng ghi Đ, sai ghi S. Việc làm nào có tác dụng làm giảm tiếng ồn?", rows: ["Lắp ống giảm thanh cho động cơ ô tô, xe máy.", "Nói chuyện lớn tiếng, đùa nghịch và la hét ở nơi công cộng."], answer: [true, false], explanation: "Ống giảm thanh giúp giảm tiếng ồn; la hét và nói lớn làm tiếng ồn tăng lên." },
+      { type: "match", topic: "Nhiệt", prompt: "Nối hiện tượng với nhiệt độ phù hợp.", rows: ["Cơ thể người", "Nước đang sôi"], options: ["100°C", "37°C", "0°C"], answer: [1, 0], explanation: "Nhiệt độ cơ thể người khoảng 37°C; nước sôi ở 100°C." },
+      { type: "choice", topic: "Ánh sáng", prompt: "Vật nào dưới đây không thể phát sáng?", options: ["Cây nến", "Mặt Trời", "Đèn pin", "Cây cảnh"], answer: 3, explanation: "Cây cảnh không tự phát sáng; cây nến, Mặt Trời và đèn pin có thể phát sáng." },
+      { type: "choice", topic: "Ánh sáng", prompt: "Khi ngồi học, ta nên làm gì để không hại đến mắt?", options: ["Sử dụng ánh sáng yếu để đỡ chói mắt", "Dùng ánh sáng mạnh để nhìn rõ hơn", "Dùng ánh sáng vừa đủ, không quá mạnh cũng không quá yếu", "Để mắt thật xa sách vở để tránh cận thị"], answer: 2, explanation: "Ánh sáng vừa đủ giúp mắt nhìn rõ mà không bị mỏi hoặc phải điều tiết quá nhiều." },
+      { type: "truefalse", topic: "Thực vật", prompt: "Đúng ghi Đ, sai ghi S.", rows: ["Để chứng minh cây cần chất khoáng, người ta trồng cây trong sỏi đã được rửa sạch.", "Để chứng minh cây cần chất khoáng, người ta chỉ cần tưới nước cho cây hằng ngày."], answer: [true, false], explanation: "Trồng cây trong sỏi đã rửa sạch giúp tìm hiểu vai trò chất khoáng. Chỉ tưới nước hằng ngày không chứng minh được nhu cầu chất khoáng." },
+      { type: "choice", topic: "Không khí", prompt: "Có thể kiểm chứng tính chất “không khí có thể bị nén lại hoặc dãn ra” bằng thí nghiệm nào?", options: ["Nhúng chai rỗng xuống nước, thấy bọt khí nổi lên.", "Bịt kín đầu bơm tiêm, ấn pít-tông vào rồi thả tay ra.", "Nhúng miếng bọt biển xuống nước, thấy bọt khí nổi lên.", "Nước đọng bên ngoài cốc nước đá thành giọt."], answer: 1, explanation: "Không khí trong bơm tiêm bị nén khi ấn pít-tông và dãn ra khi thả tay." }
+    ];
+
+    let current = 0;
+    const responses = Array(questions.length).fill(null);
+    const checked = Array(questions.length).fill(false);
+    const content = document.getElementById("question-content");
+    const nav = document.getElementById("question-nav");
+
+    function hasResponse(index) {
+      const response = responses[index];
+      if (response === null) return false;
+      return Array.isArray(response) ? response.every(value => value !== null && value !== "") : response !== "";
+    }
+
+    function updateProgress() {
+      const answered = responses.filter((_, index) => hasResponse(index)).length;
+      document.getElementById("answered-count").textContent = `${answered}/${questions.length} đã làm`;
+      document.getElementById("progress-value").style.width = `${answered / questions.length * 100}%`;
+      document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", answered);
+      [...nav.children].forEach((button, index) => {
+        button.classList.toggle("current", index === current);
+        button.classList.toggle("answered", hasResponse(index));
+        button.setAttribute("aria-current", index === current ? "step" : "false");
+      });
+    }
+
+    function ensureResponse(index) {
+      if (responses[index] !== null) return;
+      const question = questions[index];
+      if (question.type === "fill" || question.type === "match" || question.type === "truefalse") {
+        const length = question.type === "fill" ? question.blanks.length : question.rows.length;
+        responses[index] = Array(length).fill(null);
+      }
+    }
+
+    function renderChoices(question, response) {
+      return `<div class="choices">${question.options.map((option, index) => `
+        <button type="button" class="choice ${response === index ? "selected" : ""}" data-choice="${index}" aria-pressed="${response === index}">
+          <span class="choice-letter">${String.fromCharCode(97 + index)}.</span><span>${option}</span>
+        </button>`).join("")}</div>`;
+    }
+
+    function renderFill(question, response) {
+      return `<div class="fill-sentence">${question.parts.map((part, partIndex) => {
+        const before = partIndex === 0 ? "" : "";
+        const blankIndex = partIndex;
+        if (blankIndex >= question.blanks.length) return `${before}<span>${part}</span>`;
+        return `${before}<span>${part}</span><select data-slot="${blankIndex}" aria-label="Chỗ trống ${blankIndex + 1}"><option value="">Chọn từ</option>${question.blanks[blankIndex].map(value => `<option value="${value}" ${response?.[blankIndex] === value ? "selected" : ""}>${value}</option>`).join("")}</select>`;
+      }).join("")}</div>`;
+    }
+
+    function renderMatch(question, response) {
+      return `<div class="match-list">${question.rows.map((row, index) => `
+        <label class="match-row"><span>${index + 1}. ${row}</span>
+          <select data-slot="${index}" aria-label="Đáp án cho ${row}">
+            <option value="">Chọn đáp án</option>
+            ${question.options.map((option, optionIndex) => `<option value="${optionIndex}" ${response?.[index] === optionIndex ? "selected" : ""}>${option}</option>`).join("")}
+          </select>
+        </label>`).join("")}</div>`;
+    }
+
+    function renderTrueFalse(question, response) {
+      return `<div class="true-false-list">${question.rows.map((row, index) => `
+        <div class="tf-row"><span>${String.fromCharCode(97 + index)}. ${row}</span>
+          <span class="tf-controls" role="group" aria-label="Đúng hay sai cho ý ${String.fromCharCode(97 + index)}">
+            <button type="button" class="tf-button ${response?.[index] === true ? "selected" : ""}" data-slot="${index}" data-value="true" aria-pressed="${response?.[index] === true}">Đ</button>
+            <button type="button" class="tf-button ${response?.[index] === false ? "selected" : ""}" data-slot="${index}" data-value="false" aria-pressed="${response?.[index] === false}">S</button>
+          </span>
+        </div>`).join("")}</div>`;
+    }
+
+    function responseIsCorrect(question, response) {
+      if (response === null) return false;
+      if (question.type === "choice") return response === question.answer;
+      return response.every((value, index) => value === question.answer[index]);
+    }
+
+    function renderQuestion() {
+      ensureResponse(current);
+      const question = questions[current];
+      const response = responses[current];
+      const answerMarkup = question.type === "choice" ? renderChoices(question, response)
+        : question.type === "fill" ? renderFill(question, response)
+        : question.type === "match" ? renderMatch(question, response)
+        : renderTrueFalse(question, response);
+      const feedback = checked[current]
+        ? `<div class="feedback show ${responseIsCorrect(question, response) ? "correct" : "incorrect"}" role="status"><strong>${responseIsCorrect(question, response) ? "Chính xác! 🎉" : "Chưa chính xác."}</strong> ${question.explanation}</div>`
+        : `<div class="feedback" aria-live="polite"></div>`;
+      content.innerHTML = `
+        <div class="question-meta"><span class="question-index">CÂU ${current + 1} / ${questions.length}</span><span class="topic-tag">${question.topic}</span></div>
+        <h2 class="question-title">${question.prompt}</h2>
+        ${answerMarkup}${feedback}
+        <div class="quiz-footer">
+          <div class="footer-left">
+            <button class="btn" type="button" id="prev-button" ${current === 0 ? "disabled" : ""}>← Trước</button>
+            <button class="btn" type="button" id="next-button" ${current === questions.length - 1 ? "disabled" : ""}>Tiếp →</button>
+          </div>
+          <div class="footer-right">
+            <button class="btn btn-check" type="button" id="check-button">✓ Kiểm tra câu này</button>
+            <button class="btn btn-primary" type="button" id="submit-button">Nộp bài</button>
+          </div>
+        </div>`;
+      bindQuestionEvents(question);
+      updateProgress();
+    }
+
+    function bindQuestionEvents(question) {
+      content.querySelectorAll("[data-choice]").forEach(button => {
+        button.addEventListener("click", () => {
+          responses[current] = Number(button.dataset.choice);
+          checked[current] = false;
+          renderQuestion();
+        });
+      });
+      content.querySelectorAll("select[data-slot]").forEach(select => {
+        select.addEventListener("change", () => {
+          const slot = Number(select.dataset.slot);
+          responses[current][slot] = question.type === "match"
+            ? (select.value === "" ? null : Number(select.value))
+            : select.value || null;
+          checked[current] = false;
+          updateProgress();
+          const feedback = content.querySelector(".feedback");
+          if (feedback) { feedback.className = "feedback"; feedback.textContent = ""; }
+        });
+      });
+      content.querySelectorAll(".tf-button").forEach(button => {
+        button.addEventListener("click", () => {
+          responses[current][Number(button.dataset.slot)] = button.dataset.value === "true";
+          checked[current] = false;
+          renderQuestion();
+        });
+      });
+      document.getElementById("prev-button").addEventListener("click", () => goTo(current - 1));
+      document.getElementById("next-button").addEventListener("click", () => goTo(current + 1));
+      document.getElementById("check-button").addEventListener("click", checkCurrent);
+      document.getElementById("submit-button").addEventListener("click", submitQuiz);
+    }
+
+    function checkCurrent() {
+      if (!hasResponse(current)) {
+        const feedback = content.querySelector(".feedback");
+        feedback.textContent = "Hãy chọn hoặc điền đủ câu trả lời trước khi kiểm tra nhé.";
+        feedback.className = "feedback show incorrect";
+        return;
+      }
+      checked[current] = true;
+      renderQuestion();
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= questions.length) return;
+      current = index;
+      renderQuestion();
+    }
+
+    function submitQuiz() {
+      const scoreCount = questions.reduce((total, question, index) =>
+        total + (hasResponse(index) && responseIsCorrect(question, responses[index]) ? 1 : 0), 0);
+      const completed = responses.filter((_, index) => hasResponse(index)).length;
+      const result = document.getElementById("result");
+      document.getElementById("score").textContent = `${scoreCount}/${questions.length}`;
+      document.getElementById("result-title").textContent = scoreCount === questions.length ? "Xuất sắc! Em nhớ bài rất tốt!" : scoreCount >= 18 ? "Làm tốt lắm! 🌟" : "Cố gắng thêm một chút nhé! 🌱";
+      document.getElementById("result-message").textContent = `Em trả lời đúng ${scoreCount} trên ${questions.length} câu${completed < questions.length ? ` và còn ${questions.length - completed} câu chưa làm` : ""}. Hãy xem lại đáp án để ghi nhớ bài hơn nhé.`;
+      result.classList.add("show");
+      questions.forEach((question, index) => { if (hasResponse(index)) checked[index] = true; });
+      renderQuestion();
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetQuiz() {
+      responses.fill(null);
+      checked.fill(false);
+      current = 0;
+      document.getElementById("result").classList.remove("show");
+      renderQuestion();
+    }
+
+    questions.forEach((_, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "nav-number";
+      button.textContent = index + 1;
+      button.setAttribute("aria-label", `Đi đến câu ${index + 1}`);
+      button.addEventListener("click", () => goTo(index));
+      nav.appendChild(button);
+    });
+    document.getElementById("retry-button").addEventListener("click", resetQuiz);
+    renderQuestion();
+  </script>
+</body>
+</html>
